@@ -1,9 +1,12 @@
 package uniandes.dpoo.estructuras.logica;
 
 import java.util.Collection;
+
 import java.util.List;
 import java.util.NavigableSet;
 import java.util.TreeSet;
+import java.util.ArrayList;
+
 
 /**
  * Esta clase tiene un conjunto de métodos para practicar operaciones sobre conjuntos implementados usando un árbol (TreeSet).
@@ -39,7 +42,7 @@ public class SandboxConjuntos
      */
     public List<String> getCadenasComoLista( )
     {
-        return null;
+    	return new ArrayList<String>( arbolCadenas );
     }
 
     /**
@@ -48,7 +51,7 @@ public class SandboxConjuntos
      */
     public List<String> getCadenasComoListaInvertida( )
     {
-        return null;
+        return new ArrayList<String>( arbolCadenas.descendingSet() );
     }
 
     /**
@@ -59,7 +62,11 @@ public class SandboxConjuntos
      */
     public String getPrimera( )
     {
-        return null;
+    	 if( arbolCadenas.isEmpty() )
+    	    {
+    	        return null;
+    	    }
+    	    return arbolCadenas.first();
     }
 
     /**
@@ -70,7 +77,10 @@ public class SandboxConjuntos
      */
     public String getUltima( )
     {
-        return null;
+    	if (arbolCadenas.isEmpty()) {
+            return null;
+    	}
+    	return arbolCadenas.last();
     }
 
     /**
@@ -80,7 +90,8 @@ public class SandboxConjuntos
      */
     public Collection<String> getSiguientes( String cadena )
     {
-        return null;
+        return arbolCadenas.tailSet( cadena, true );
+
     }
 
     /**
@@ -89,7 +100,7 @@ public class SandboxConjuntos
      */
     public int getCantidadCadenas( )
     {
-        return -1;
+        return arbolCadenas.size();
     }
 
     /**
@@ -101,6 +112,7 @@ public class SandboxConjuntos
      */
     public void agregarCadena( String cadena )
     {
+    	arbolCadenas.add(cadena);
 
     }
 
@@ -110,6 +122,7 @@ public class SandboxConjuntos
      */
     public void eliminarCadena( String cadena )
     {
+    	arbolCadenas.remove(cadena);
 
     }
 
@@ -119,6 +132,17 @@ public class SandboxConjuntos
      */
     public void eliminarCadenaSinMayusculasOMinusculas( String cadena )
     {
+    	String eliminar = null;
+    	for (String actual : arbolCadenas) {
+    		if(actual.equalsIgnoreCase(cadena)) {
+    			eliminar = actual;
+    		}
+    		
+    	}
+    	if (eliminar != null) {
+    		arbolCadenas.remove(eliminar);
+    	}
+    	
 
     }
 
@@ -127,6 +151,11 @@ public class SandboxConjuntos
      */
     public void eliminarPrimera( )
     {
+    	if (arbolCadenas.isEmpty()) {
+    		return;
+    	}
+    	String eliminar = arbolCadenas.first();
+    	arbolCadenas.remove(eliminar);
 
     }
 
@@ -138,6 +167,10 @@ public class SandboxConjuntos
      */
     public void reiniciarConjuntoCadenas( List<Object> objetos )
     {
+    	arbolCadenas.clear();
+    	for(Object algo : objetos) {
+            arbolCadenas.add(algo.toString());
+    	}
 
     }
 
@@ -148,6 +181,12 @@ public class SandboxConjuntos
      */
     public void volverMayusculas( )
     {
+        NavigableSet<String> nuevo = new TreeSet<String>();
+        for(String actual: arbolCadenas) {
+        	nuevo.add(actual.toUpperCase());
+        }
+        arbolCadenas = nuevo;
+
     }
 
     /**
@@ -155,7 +194,9 @@ public class SandboxConjuntos
      */
     public TreeSet<String> invertirCadenas( )
     {
-        return null;
+        TreeSet<String> invertido = new TreeSet<String>(arbolCadenas.descendingSet());
+        return invertido;
+
     }
 
     /**
@@ -165,7 +206,12 @@ public class SandboxConjuntos
      */
     public boolean compararElementos( String[] otroArreglo )
     {
-        return false;
+    	  for(String actual : otroArreglo){
+    	        if(!arbolCadenas.contains(actual)){
+    	            return false;
+    	        }
+    	    }
+    	    return true;
     }
 
 }

@@ -1,7 +1,9 @@
 package uniandes.dpoo.estructuras.logica;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -41,7 +43,12 @@ public class SandboxMapas
      */
     public List<String> getValoresComoLista( )
     {
-        return null;
+        List<String> lista = new ArrayList<String>();
+        for(String valor : mapaCadenas.values()) {
+        	lista.add(valor);
+        }
+        lista.sort(null);
+        return lista;
     }
 
     /**
@@ -50,7 +57,15 @@ public class SandboxMapas
      */
     public List<String> getLlavesComoListaInvertida( )
     {
-        return null;
+        List<String> lista = new ArrayList<String>();
+        for (String llave: mapaCadenas.keySet()) {
+        	lista.add(llave);
+        }
+        lista.sort(null);
+        return lista.reversed();
+        
+        
+  
     }
 
     /**
@@ -61,8 +76,19 @@ public class SandboxMapas
      */
     public String getPrimera( )
     {
-        return null;
+       if (mapaCadenas.isEmpty()){
+    	   return null;
+       }
+       String menor = null;
+       for (String llave : mapaCadenas.keySet()) {
+    	   if(menor == null || llave.compareTo(menor)<0) {
+    		   menor = llave;
+    	   }
+       }
+       return menor;
     }
+       
+       
 
     /**
      * Retorna la cadena que sea lexicográficamente mayor dentro de los valores del mapa
@@ -72,7 +98,16 @@ public class SandboxMapas
      */
     public String getUltima( )
     {
-        return null;
+        if(mapaCadenas.isEmpty()) {
+        	return null;
+        }
+        String mayor = null;
+        for(String valor: mapaCadenas.values()) {
+        	if(mayor == null || valor.compareTo(mayor)>0) {
+        		mayor = valor;
+        	}
+        }
+        return mayor;
     }
 
     /**
@@ -83,7 +118,11 @@ public class SandboxMapas
      */
     public Collection<String> getLlaves( )
     {
-        return null;
+    	Collection<String>llavesm = new ArrayList<String>();
+    	for (String llave : mapaCadenas.keySet()) {
+    		llavesm.add(llave.toUpperCase());
+    	}
+    	return llavesm;
     }
 
     /**
@@ -92,7 +131,12 @@ public class SandboxMapas
      */
     public int getCantidadCadenasDiferentes( )
     {
-        return -1;
+        Collection<String> unicos = new HashSet<>();
+        for(String valores : mapaCadenas.values()) {
+        	unicos.add(valores);
+        }
+        return unicos.size();
+
     }
 
     /**
@@ -104,7 +148,11 @@ public class SandboxMapas
      */
     public void agregarCadena( String cadena )
     {
-
+    	String inverso = "";
+    	for (int i= cadena.length()-1; i >=0; i--) {
+    		inverso += cadena.charAt(i);
+    	}
+    	mapaCadenas.put(inverso, cadena);
     }
 
     /**
@@ -113,6 +161,7 @@ public class SandboxMapas
      */
     public void eliminarCadenaConLLave( String llave )
     {
+    	mapaCadenas.remove(llave);
 
     }
 
@@ -122,6 +171,13 @@ public class SandboxMapas
      */
     public void eliminarCadenaConValor( String valor )
     {
+    	String llavedel = "";
+    	for (String llave : mapaCadenas.keySet()) {
+    		if(mapaCadenas.get(llave).equals(valor)) {
+    			llavedel = llave;
+    		}
+    	}
+    	mapaCadenas.remove(llavedel);
 
     }
 
@@ -133,6 +189,12 @@ public class SandboxMapas
      */
     public void reiniciarMapaCadenas( List<Object> objetos )
     {
+    	mapaCadenas.clear();
+    	for(Object obj : objetos) {
+    		String valor = obj.toString();
+    		mapaCadenas.put(valor, valor);
+    		
+    	}
 
     }
 
@@ -141,6 +203,13 @@ public class SandboxMapas
      */
     public void volverMayusculas( )
     {
+        Map<String, String> nuevo = new HashMap<String, String>();
+        for(String llave : mapaCadenas.keySet()) {
+        	String newKey = llave.toUpperCase();
+        	String valor = mapaCadenas.get(llave);
+        	nuevo.put(newKey, valor);
+        }
+        mapaCadenas = nuevo;
 
     }
 
@@ -151,7 +220,12 @@ public class SandboxMapas
      */
     public boolean compararValores( String[] otroArreglo )
     {
-        return false;
+    	 for(String cadena : otroArreglo){
+    	        if(!mapaCadenas.containsValue(cadena)){
+    	            return false;
+    	        }
+    	    }
+    	    return true;
     }
 
 }
